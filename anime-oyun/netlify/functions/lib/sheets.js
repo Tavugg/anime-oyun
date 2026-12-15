@@ -30,18 +30,31 @@ let _sheets = null;
  */
 function anahtariDuzelt(ham) {
   const s = String(ham || '');
-  const m = s.match(/-----BEGIN ([A-Z ]*PRIVATE KEY)-----([\s\S]*?)-----END \1-----/);
-  if (!m) {
-    throw new Error('GOOGLE_PRIVATE_KEY içinde "-----BEGIN PRIVATE KEY-----" ... "-----END PRIVATE KEY-----" bulunamadı.');
+  const t = s.replace(/\\n/g, '\n'); // "\n" yazılarını gerçek satır sonuna çevir
+
+  // BEGIN/END yazıları: tire sayısı ve boşluklar esnek, END'in sonundaki tireler isteğe bağlı
+  const b = t.match(/BEGIN[A-Z ]*PRIVATE KEY-*/);
+  const e = t.match(/-*END[A-Z ]*PRIVATE KEY/);
+
+  let adaylar;
+  if (b) {
+    const bas = b.index + b[0].length;
+    adaylar = e && e.index > b.index ? t.slice(bas, e.index) : t.slice(bas);
+  } else {
+    // BEGIN hiç yoksa: metindeki en uzun base64 bloğunu al (sadece gövde yapıştırılmışsa)
+    const bloklar = t.match(/[A-Za-z0-9+/=\s]{1000,}/g) || [];
+    adaylar = bloklar.sort((x, y) => y.length - x.length)[0] || '';
   }
-  const govde = m[2]
-    .replace(/\\n/g, '')            // "\n" yazıları
-    .replace(/\s+/g, '')            // boşluk ve gerçek satır sonları
-    .replace(/[^A-Za-z0-9+/=]/g, ''); // kalan tırnak, ters bölü vs.
+  const govde = adaylar.replace(/[^A-Za-z0-9+/=]/g, ''); // boşluk, tırnak, virgül vs. atılır
+
   if (govde.length < 1000) {
-    throw new Error(`GOOGLE_PRIVATE_KEY eksik yapıştırılmış (gövde ${govde.length} karakter, en az ~1600 olmalı).`);
+    // Anahtarın kendisini değil, sadece biçim bilgisini yazar (günlüğe gizli bilgi sızmasın)
+    throw new Error(
+      `GOOGLE_PRIVATE_KEY okunamadı: toplam uzunluk=${s.length}, BEGIN var mı=${!!b}, END var mı=${!!e}, ` +
+      `gövde uzunluğu=${govde.length} (olması gereken ~1600), ilk 5 karakter="${s.slice(0, 5)}".`
+    );
   }
-  return `-----BEGIN ${m[1]}-----\n${govde.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`;
+  return `-----BEGIN PRIVATE KEY-----\n${govde.match(/.{1,64}/g).join('\n')}\n-----END PRIVATE KEY-----\n`;
 }
 
 function sheetsIstemcisi() {
