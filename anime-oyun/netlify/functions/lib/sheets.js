@@ -23,6 +23,27 @@ const AYARLAR = {
 // ---------- GOOGLE SHEETS BAĞLANTISI ----------
 let _sheets = null;
 
+/**
+ * Netlify'a yapıştırılan özel anahtarı temiz bir PEM metnine çevirir.
+ * BEGIN/END satırları arasındaki base64 gövdeyi alır, 64'lük satırlara böler.
+ * Böylece tırnak, virgül, "\n" yazısı, boşluk ya da gerçek satır sonu fark etmez.
+ */
+function anahtariDuzelt(ham) {
+  const s = String(ham || '');
+  const m = s.match(/-----BEGIN ([A-Z ]*PRIVATE KEY)-----([\s\S]*?)-----END \1-----/);
+  if (!m) {
+    throw new Error('GOOGLE_PRIVATE_KEY içinde "-----BEGIN PRIVATE KEY-----" ... "-----END PRIVATE KEY-----" bulunamadı.');
+  }
+  const govde = m[2]
+    .replace(/\\n/g, '')            // "\n" yazıları
+    .replace(/\s+/g, '')            // boşluk ve gerçek satır sonları
+    .replace(/[^A-Za-z0-9+/=]/g, ''); // kalan tırnak, ters bölü vs.
+  if (govde.length < 1000) {
+    throw new Error(`GOOGLE_PRIVATE_KEY eksik yapıştırılmış (gövde ${govde.length} karakter, en az ~1600 olmalı).`);
+  }
+  return `-----BEGIN ${m[1]}-----\n${govde.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`;
+}
+
 function sheetsIstemcisi() {
   if (_sheets) return _sheets;
   // googleapis burada yüklenir (testlerde sahte istemci verebilmek için)
@@ -33,8 +54,8 @@ function sheetsIstemcisi() {
   if (!email || !anahtar || !process.env.SHEET_ID) {
     throw new Error('Ortam değişkenleri eksik (GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY, SHEET_ID).');
   }
-  // Netlify'a yapıştırılan anahtarda satır sonları "\n" yazısı olarak gelir; gerçek satır sonuna çevir.
-  anahtar = anahtar.replace(/^"|"$/g, '').replace(/\\n/g, '\n');
+  // Yapıştırma hatalarını (tırnak, virgül, "\n" yazısı, boşluk, gerçek satır sonu) düzeltir.
+  anahtar = anahtariDuzelt(anahtar);
 
   const auth = new google.auth.JWT({
     email,
