@@ -1,0 +1,15 @@
+{
+  "name": "anime-gacha-gunluk-tahmin",
+  "version": "1.0.0",
+  "description": "Arkadaşlar arası günlük anime tahmin oyunu ve kasa (gacha) sistemi. Netlify Functions + Google Sheets.",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}

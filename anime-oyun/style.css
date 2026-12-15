@@ -1,0 +1,851 @@
+/* ==========================================================
+   ANIME GACHA - Retro Arcade / Piksel Tema
+   Font: Pixelify Sans (HTML <head> içine Google Fonts ile eklenecek)
+   ========================================================== */
+
+/* ---------- 1. DEĞİŞKENLER ---------- */
+:root {
+  /* Zemin ve yüzeyler */
+  --bg: #0d0d1a;
+  --bg-grid: #14142b;
+  --surface: #1a1a33;
+  --surface-2: #232347;
+  --border: #05050d;
+  --line: #3a3a6b;
+
+  /* Metin */
+  --text: #e8e8ff;
+  --text-dim: #8c8cb8;
+
+  /* Vurgu renkleri */
+  --accent: #ff3d81;
+  --accent-dark: #b3195a;
+  --success: #3ddc84;
+  --success-dark: #1f8f50;
+  --danger: #ff4d4d;
+  --danger-dark: #a82222;
+  --gold-coin: #ffd23f;
+
+  /* Nadirlik renkleri */
+  --common: #9ea3b0;
+  --rare: #3d8bff;
+  --epic: #a855f7;
+  --legendary: #ffc533;
+
+  /* Ölçüler */
+  --px: 4px;
+  --radius: 0;
+}
+
+/* ---------- 2. SIFIRLAMA ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  /* İnce piksel ızgara deseni */
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---------- 3. DÜZEN ---------- */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.stack > * + * {
+  margin-top: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.center {
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--text-dim);
+}
+
+/* ---------- 4. PİKSEL KUTU (PANEL) ---------- */
+.panel {
+  background: var(--surface);
+  border: var(--px) solid var(--border);
+  /* Piksel tarzı çift katmanlı gölge */
+  box-shadow:
+    inset 0 0 0 2px var(--line),
+    var(--px) var(--px) 0 0 #000,
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--accent-dark);
+  padding: 20px;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--line);
+}
+
+/* ---------- 5. ÜST BAR / NAVİGASYON ---------- */
+.topbar {
+  background: var(--surface);
+  border-bottom: var(--px) solid var(--border);
+  box-shadow: 0 var(--px) 0 0 var(--accent-dark);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 #000;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  padding: 6px 12px;
+  color: var(--text);
+  border: 2px solid transparent;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+.nav a:hover,
+.nav a.active {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+/* Kullanıcı durum rozetleri (XP, Altın, Seri) */
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  box-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+}
+.stat .label { color: var(--text-dim); margin-right: 4px; }
+.stat.gold .value { color: var(--gold-coin); }
+.stat.xp .value { color: var(--success); }
+.stat.streak .value { color: var(--accent); }
+
+/* ---------- 6. FORM ELEMANLARI ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.input {
+  width: 100%;
+  background: var(--bg);
+  border: var(--px) solid var(--border);
+  box-shadow: inset 0 0 0 2px var(--line);
+  padding: 10px 12px;
+  outline: none;
+}
+.input:focus {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.input::placeholder {
+  color: #55558a;
+}
+
+select.input {
+  cursor: pointer;
+}
+
+/* ---------- 7. ARCADE BUTONLARI ---------- */
+.btn {
+  --btn-bg: var(--accent);
+  --btn-shadow: var(--accent-dark);
+
+  display: inline-block;
+  background: var(--btn-bg);
+  color: #fff;
+  border: var(--px) solid var(--border);
+  padding: 10px 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  /* Yükseltilmiş buton hissi */
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.25),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+    0 var(--px) 0 0 var(--btn-shadow),
+    0 calc(var(--px) * 2) 0 0 #000;
+  transform: translateY(0);
+  transition: none;
+  user-select: none;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  text-decoration: none;
+}
+
+/* Basılma hissiyatı */
+.btn:active {
+  transform: translateY(var(--px));
+  box-shadow:
+    inset 3px 3px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 0 var(--btn-shadow),
+    0 var(--px) 0 0 #000;
+}
+
+.btn:disabled {
+  filter: grayscale(1) brightness(0.6);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-success { --btn-bg: var(--success); --btn-shadow: var(--success-dark); color: #06210f; text-shadow: none; }
+.btn-danger  { --btn-bg: var(--danger);  --btn-shadow: var(--danger-dark); }
+.btn-gold    { --btn-bg: var(--gold-coin); --btn-shadow: #a8841a; color: #2b2100; text-shadow: none; }
+.btn-ghost   { --btn-bg: var(--surface-2); --btn-shadow: #111128; }
+
+.btn-block { display: block; width: 100%; }
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+/* ---------- 8. BİLDİRİM (TOAST) VE MESAJLAR ---------- */
+.msg {
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  font-size: 0.95rem;
+}
+.msg.error   { border-color: var(--danger);  color: var(--danger); }
+.msg.success { border-color: var(--success); color: var(--success); }
+.msg.info    { border-color: var(--rare);    color: var(--rare); }
+
+#toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+.toast {
+  background: var(--surface);
+  border: var(--px) solid var(--border);
+  box-shadow: inset 0 0 0 2px var(--accent), 4px 4px 0 #000;
+  padding: 10px 16px;
+  animation: toast-in 0.25s steps(5) both;
+}
+@keyframes toast-in {
+  from { transform: translateX(120%); }
+  to   { transform: translateX(0); }
+}
+
+/* ---------- 9. GİRİŞ / KAYIT EKRANI ---------- */
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.auth-box {
+  width: 100%;
+  max-width: 420px;
+}
+.auth-title {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 #000;
+  margin-bottom: 4px;
+}
+.auth-sub {
+  text-align: center;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+}
+.tab {
+  flex: 1;
+  padding: 10px;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 700;
+}
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- 10. GÜNLÜK TAHMİN ALANI ---------- */
+.game-category {
+  display: inline-block;
+  background: var(--epic);
+  color: #fff;
+  border: 2px solid #000;
+  padding: 2px 10px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.hint-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hint {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+.hint .hint-no {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border: 2px solid #000;
+}
+.hint.locked {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.hint.locked .hint-no { background: var(--line); }
+.hint.reveal { animation: hint-pop 0.3s steps(4); }
+@keyframes hint-pop {
+  0%   { transform: scale(0.9); background: var(--accent-dark); }
+  100% { transform: scale(1); }
+}
+
+.guess-image {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border: var(--px) solid var(--border);
+  box-shadow: inset 0 0 0 2px var(--line), 4px 4px 0 #000;
+}
+/* Yanlış tahmin sonrası bulanıklığı azaltmak için kullanılabilir */
+.guess-image.blur-1 { filter: blur(14px); }
+.guess-image.blur-2 { filter: blur(7px); }
+.guess-image.blur-3 { filter: blur(0); }
+
+.guess-form {
+  display: flex;
+  gap: 8px;
+}
+.guess-form .input { flex: 1; }
+
+/* Yanlış tahmin geçmişi */
+.wrong-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wrong-chip {
+  background: var(--danger-dark);
+  border: 2px solid #000;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+  text-decoration: line-through;
+}
+
+/* Yanlış tahminde sarsılma */
+.shake { animation: shake 0.35s steps(6); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* Sonuç kutusu */
+.result-box {
+  text-align: center;
+  padding: 20px;
+  border: var(--px) solid var(--border);
+  background: var(--bg);
+}
+.result-box.win  { box-shadow: inset 0 0 0 3px var(--success); }
+.result-box.lose { box-shadow: inset 0 0 0 3px var(--danger); }
+.reward {
+  display: inline-flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+.reward .gold { color: var(--gold-coin); }
+.reward .xp   { color: var(--success); }
+
+/* ---------- 11. LİDERLİK TABLOSU ---------- */
+.leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+}
+.leaderboard th,
+.leaderboard td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 2px dashed var(--line);
+}
+.leaderboard th {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.leaderboard tr.me {
+  background: var(--surface-2);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.rank {
+  font-weight: 700;
+  width: 48px;
+}
+.rank-1 { color: var(--legendary); }
+.rank-2 { color: #d0d4dc; }
+.rank-3 { color: #d98b4a; }
+
+.title-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  background: var(--epic);
+  border: 2px solid #000;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.mini-card {
+  width: 36px;
+  height: 48px;
+  object-fit: cover;
+  border: 2px solid #000;
+  background: var(--bg);
+}
+.mini-card.empty {
+  display: inline-block;
+  border-style: dashed;
+  border-color: var(--line);
+}
+
+/* ---------- 12. KART VE NADİRLİK EFEKTLERİ ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.item-card {
+  position: relative;
+  background: var(--surface);
+  border: var(--px) solid var(--rarity, var(--common));
+  box-shadow: 4px 4px 0 #000;
+  padding: 8px;
+  text-align: center;
+  cursor: default;
+}
+.item-card .thumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--bg);
+  border: 2px solid #000;
+  margin-bottom: 8px;
+}
+.item-card .name {
+  font-size: 0.95rem;
+  line-height: 1.2;
+  min-height: 2.4em;
+}
+.item-card .kind {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.item-card .qty {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid #000;
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 2px 2px 0 #000;
+}
+.item-card .rarity-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 8px;
+  background: var(--rarity, var(--common));
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid #000;
+}
+.item-card.selected {
+  outline: 4px solid var(--success);
+  outline-offset: 2px;
+}
+.item-card.clickable { cursor: pointer; }
+.item-card.clickable:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+
+/* Nadirlik tanımları */
+.rarity-common    { --rarity: var(--common); }
+.rarity-rare      { --rarity: var(--rare); }
+.rarity-epic      { --rarity: var(--epic); }
+.rarity-legendary { --rarity: var(--legendary); }
+
+/* Parlama efektleri */
+.rarity-rare {
+  box-shadow: 4px 4px 0 #000, 0 0 12px rgba(61, 139, 255, 0.55);
+}
+.rarity-epic {
+  box-shadow: 4px 4px 0 #000, 0 0 16px rgba(168, 85, 247, 0.7);
+  animation: glow-epic 2s steps(4) infinite;
+}
+.rarity-legendary {
+  box-shadow: 4px 4px 0 #000, 0 0 20px rgba(255, 197, 51, 0.85);
+  animation: glow-legend 1.4s steps(4) infinite;
+}
+@keyframes glow-epic {
+  50% { box-shadow: 4px 4px 0 #000, 0 0 26px rgba(168, 85, 247, 1); }
+}
+@keyframes glow-legend {
+  50% { box-shadow: 4px 4px 0 #000, 0 0 34px rgba(255, 197, 51, 1); }
+}
+
+/* Unvan listesi */
+.title-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.title-option {
+  padding: 6px 12px;
+  border: 3px solid var(--rarity, var(--common));
+  background: var(--bg);
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.title-option.selected {
+  background: var(--rarity, var(--common));
+  color: #000;
+  font-weight: 700;
+}
+
+/* Profil üst bölümü / vitrin */
+.showcase {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.showcase .item-card { width: 160px; }
+.showcase-empty {
+  width: 160px;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  border: var(--px) dashed var(--line);
+  color: var(--text-dim);
+  text-align: center;
+  padding: 8px;
+}
+
+/* ---------- 13. KASA AÇMA ---------- */
+.crate-area {
+  text-align: center;
+}
+.crate {
+  width: 128px;
+  height: 128px;
+  margin: 8px auto 16px;
+  position: relative;
+  image-rendering: pixelated;
+}
+/* Saf CSS ile piksel sandık */
+.crate-body {
+  position: absolute;
+  left: 8px; right: 8px; bottom: 8px;
+  height: 72px;
+  background: #8a5a2b;
+  border: var(--px) solid #000;
+  box-shadow: inset 0 -8px 0 #6b4320, inset 0 8px 0 #a56f38;
+}
+.crate-lid {
+  position: absolute;
+  left: 4px; right: 4px; top: 16px;
+  height: 40px;
+  background: #a56f38;
+  border: var(--px) solid #000;
+  box-shadow: inset 0 -6px 0 #8a5a2b;
+  transform-origin: left bottom;
+}
+.crate-lock {
+  position: absolute;
+  left: 50%; top: 52px;
+  width: 20px; height: 24px;
+  margin-left: -10px;
+  background: var(--gold-coin);
+  border: 3px solid #000;
+  z-index: 2;
+}
+
+.crate.shaking { animation: crate-shake 0.5s steps(8) infinite; }
+@keyframes crate-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-4px, 0) rotate(-3deg); }
+  50% { transform: translate(4px, -4px) rotate(3deg); }
+  75% { transform: translate(-4px, 0) rotate(-2deg); }
+}
+.crate.open .crate-lid {
+  animation: lid-open 0.5s steps(6) forwards;
+}
+@keyframes lid-open {
+  to { transform: rotate(-70deg) translateY(-8px); }
+}
+
+/* Açılış ekranı (tam ekran katman) */
+.reveal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fade-in 0.2s steps(3) both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal-card {
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  animation: card-drop 0.6s steps(8) both;
+}
+@keyframes card-drop {
+  0%   { transform: translateY(-120px) scale(0.4) rotate(-12deg); opacity: 0; }
+  70%  { transform: translateY(8px) scale(1.05) rotate(2deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0); }
+}
+.reveal-card .item-card {
+  padding: 14px;
+  animation-duration: 1s;
+}
+.reveal-card .name { font-size: 1.2rem; min-height: 0; margin-top: 4px; }
+
+/* Nadirliğe göre arka plan ışıması */
+.reveal-overlay.glow-common    { background: radial-gradient(circle, rgba(158, 163, 176, 0.35), rgba(0, 0, 0, 0.92) 65%); }
+.reveal-overlay.glow-rare      { background: radial-gradient(circle, rgba(61, 139, 255, 0.5),  rgba(0, 0, 0, 0.92) 65%); }
+.reveal-overlay.glow-epic      { background: radial-gradient(circle, rgba(168, 85, 247, 0.6),  rgba(0, 0, 0, 0.92) 65%); }
+.reveal-overlay.glow-legendary {
+  background: radial-gradient(circle, rgba(255, 197, 51, 0.75), rgba(0, 0, 0, 0.92) 65%);
+  animation: fade-in 0.2s steps(3) both, legend-flash 0.6s steps(2) 3;
+}
+@keyframes legend-flash {
+  50% { background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(0, 0, 0, 0.9) 65%); }
+}
+
+/* Piksel konfeti / kıvılcımlar */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--rarity, var(--gold-coin));
+  pointer-events: none;
+  animation: sparkle-fly 0.9s steps(8) forwards;
+}
+@keyframes sparkle-fly {
+  from { transform: translate(0, 0); opacity: 1; }
+  to   { transform: translate(var(--dx, 60px), var(--dy, -80px)); opacity: 0; }
+}
+
+/* ---------- 14. YÜKLENİYOR ---------- */
+.loader {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  animation: blink 0.6s steps(2) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.15; }
+}
+
+/* ---------- 15. RESPONSIVE ---------- */
+@media (max-width: 800px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 16px 10px 40px; }
+  .panel { padding: 14px; }
+  .topbar-inner { justify-content: center; }
+  .stats { justify-content: center; }
+  .guess-form { flex-direction: column; }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+  .leaderboard th:nth-child(4),
+  .leaderboard td:nth-child(4) { display: none; } /* dar ekranda unvan sütununu gizle */
+  .auth-title { font-size: 1.6rem; }
+  .showcase { justify-content: center; }
+}
+
+/* Hareketi azaltmayı tercih edenler için */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- 16. EK KÜÇÜK KURALLAR (HTML sayfaları için) ---------- */
+/* Görseli olmayan eşya için yer tutucu */
+.item-card .thumb.placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: var(--text-dim);
+}
+.panel h3 { margin-bottom: 8px; }
+.result-box p + p { margin-top: 6px; }
+.title-badge.rarity-rare, .title-badge.rarity-epic, .title-badge.rarity-legendary, .title-badge.rarity-common {
+  background: var(--rarity, var(--epic));
+  color: #000;
+  animation: none;
+}
+/* Rozet ve unvan butonlarında kart parlaması ve animasyonu olmasın */
+.title-badge[class*="rarity-"], .title-option[class*="rarity-"] { animation: none; }
+.title-option { color: var(--text); font-family: inherit; }
+.title-option.selected { color: #000; }

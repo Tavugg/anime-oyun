@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Gacha - Giriş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sayfa="giris">
+  <main class="auth-wrap">
+    <div class="auth-box">
+      <h1 class="auth-title">Anime Gacha</h1>
+      <p class="auth-sub">Günlük tahmin. Kasa aç. Arkadaşlarını geç.</p>
+
+      <div class="panel">
+        <div class="tabs">
+          <button type="button" class="tab active" data-mod="giris">Giriş</button>
+          <button type="button" class="tab" data-mod="kayit">Kayıt</button>
+        </div>
+
+        <form id="auth-form" class="stack" autocomplete="on">
+          <div class="field">
+            <label for="kullanici_adi">Kullanıcı adı</label>
+            <input class="input" id="kullanici_adi" name="username" type="text"
+                   minlength="3" maxlength="16" required autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="sifre">Şifre</label>
+            <input class="input" id="sifre" name="password" type="password"
+                   minlength="4" maxlength="64" required autocomplete="current-password">
+          </div>
+          <div id="auth-mesaj" class="msg hidden" role="alert"></div>
+          <button id="auth-gonder" class="btn btn-block" type="submit">Giriş yap</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
