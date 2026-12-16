@@ -27,6 +27,22 @@ function durumOku(hucre, bugun) {
   return { bitti: false, yanlis: 0, onceki: t };
 }
 
+/**
+ * Bugünün sorusunu seçer:
+ *  1) tarihi bugün olan satır varsa o,
+ *  2) yoksa tarih sütunu BOŞ olan "havuz" satırlarından günün sırasına göre biri
+ *     (her gün farklı soru çıkar, sheet'e her gün soru girmek gerekmez).
+ */
+function gununSorusu(sorular, bugun) {
+  const dolu = (s) => String(s.dogru_cevap || '').trim() !== '';
+  const tam = sorular.find((s) => tarihNormalle(s.tarih) === bugun && dolu(s));
+  if (tam) return tam;
+  const havuz = sorular.filter((s) => String(s.tarih || '').trim() === '' && dolu(s));
+  if (!havuz.length) return null;
+  const gunNo = Math.floor(Date.parse(`${bugun}T00:00:00Z`) / 86400000);
+  return havuz[gunNo % havuz.length];
+}
+
 /** Sorunun oyuncuya gösterilecek hali. Doğru cevap sadece oyun bitmişse eklenir. */
 function soruGorunumu(soru, durum) {
   const acik = durum.bitti ? 3 : Math.min(durum.yanlis + 1, 3);
@@ -50,7 +66,7 @@ exports.handler = sarmala(async (g) => {
 
   const bugun = bugunTR();
   const { satirlar: sorular } = await oku('Gunluk_Sorular');
-  const soru = sorular.find((s) => tarihNormalle(s.tarih) === bugun);
+  const soru = gununSorusu(sorular, bugun);
   if (!soru) return yanit(404, { hata: 'Bugün için soru girilmemiş.', tarih: bugun });
 
   const durum = durumOku(kullanici.son_oynama_tarihi, bugun);

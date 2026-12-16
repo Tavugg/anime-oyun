@@ -18,6 +18,23 @@ const AYARLAR = {
   KAYBEDINCE_ALTIN: 5,       // Bilemezse teselli altını
   SERI_BONUS_CARPAN: 5,      // Seri bonusu = min(seri, SERI_BONUS_MAX) * bu sayı
   SERI_BONUS_MAX: 10,
+
+  // --- Aşama 1: ödüller ---
+  GUNLUK_ODUL_TABAN: 10,        // Günlük giriş ödülü (altın)
+  GUNLUK_ODUL_SERI_CARPAN: 5,   // + seri başına bu kadar
+  GUNLUK_ODUL_SERI_MAX: 6,      // en fazla bu kadar seri günü sayılır (10 + 6*5 = 40 altın)
+  // Şans çarkı dilimleri: altın miktarı ve ağırlık (büyük ağırlık = sık çıkar)
+  CARK: [
+    { altin: 5, agirlik: 30 },
+    { altin: 10, agirlik: 25 },
+    { altin: 20, agirlik: 20 },
+    { altin: 30, agirlik: 12 },
+    { altin: 50, agirlik: 8 },
+    { altin: 100, agirlik: 4 },
+    { altin: 250, agirlik: 1 },
+  ],
+  // Kopya kart satış fiyatı (nadirliğe göre, tanesi)
+  SATIS_FIYATI: { common: 10, rare: 30, epic: 80, legendary: 200 },
 };
 
 // ---------- GOOGLE SHEETS BAĞLANTISI ----------
@@ -221,6 +238,11 @@ function sarmala(isleyici) {
       return await isleyici(govde);
     } catch (e) {
       console.error(e);
+      // Tabloda sekme yoksa kullanıcıya anlaşılır bir mesaj ver
+      const eksik = String((e && e.message) || '').match(/Unable to parse range: ([^!]+)!/);
+      if (eksik) {
+        return yanit(500, { hata: `Tabloda "${eksik[1]}" sekmesi bulunamadı. Google Sheet'e bu adla bir sekme ekle.` });
+      }
       return yanit(500, { hata: 'Sunucu hatası. Biraz sonra tekrar dene.' });
     }
   };
@@ -239,9 +261,50 @@ function kullaniciOzeti(k) {
   };
 }
 
+// ---------- GÜNLÜK HAK KAYDI (Gunluk_Durum sekmesi) ----------
+// Sekme sütunları: kullanici_id, tarih, oyun, deger, kayit
+const ayniKayit = (s, kid, tarih, oyun) =>
+  String(s.kullanici_id) === String(kid) && tarihNormalle(s.tarih) === tarih && String(s.oyun) === oyun;
+
+/** Bugünkü kayıt satırını döndürür (yoksa undefined). */
+async function gunlukKayit(kid, tarih, oyun) {
+  const { satirlar } = await oku('Gunluk_Durum');
+  return satirlar.find((s) => ayniKayit(s, kid, tarih, oyun));
+}
+
+/**
+ * Günlük hakkı "alır". true dönerse hak bu isteğe aittir, false ise zaten kullanılmıştır.
+ * Aynı anda iki istek gelirse (çift tıklama) sadece ilk yazılan satır kazanır.
+ */
+async function gunlukHakAl(kid, tarih, oyun, deger) {
+  const ilk = await oku('Gunluk_Durum');
+  if (ilk.satirlar.some((s) => ayniKayit(s, kid, tarih, oyun))) return false;
+
+  const nonce = crypto.randomUUID();
+  await satirEkle('Gunluk_Durum', ilk.basliklar, {
+    kullanici_id: kid, tarih, oyun, deger: deger === undefined ? '' : String(deger), kayit: nonce,
+  });
+  const son = await oku('Gunluk_Durum');
+  const kazanan = son.satirlar.find((s) => ayniKayit(s, kid, tarih, oyun));
+  return !!kazanan && String(kazanan.kayit) === nonce;
+}
+
+/** Ağırlıklı rastgele seçim: liste elemanlarının agirlik(x) değerine göre. */
+function agirlikliSec(liste, agirlik) {
+  const toplam = liste.reduce((t, e) => t + agirlik(e), 0);
+  const r = (crypto.randomInt(0, 1_000_000_000) / 1_000_000_000) * toplam;
+  let birikim = 0;
+  for (let i = 0; i < liste.length; i++) {
+    birikim += agirlik(liste[i]);
+    if (r < birikim) return i;
+  }
+  return liste.length - 1;
+}
+
 module.exports = {
   AYARLAR, oku, satirYaz, satirEkle, sheetsIstemcisiAyarla,
   sifreHash, jetonUret, kullaniciDogrula, sha256,
   sayi, bugunTR, dun, tarihNormalle, metniSadelestir,
   yanit, sarmala, kullaniciOzeti,
+  gunlukKayit, gunlukHakAl, agirlikliSec,
 };

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Gacha - Kasa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sayfa="kasa">
+  <div id="kabuk"></div>
+
+  <main class="container stack">
+    <section class="panel crate-area">
+      <h2 class="panel-title">Kasa</h2>
+      <div class="crate" id="sandik">
+        <div class="crate-body"></div>
+        <div class="crate-lid"></div>
+        <div class="crate-lock"></div>
+      </div>
+      <p class="muted" style="margin-bottom:12px">Her kasa <span id="kasa-fiyat">100</span> altın.<br>Kart, joker veya unvan çıkabilir.</p>
+      <button id="kasa-ac" class="btn btn-gold" type="button">Kasa aç</button>
+      <div style="margin-top:20px">
+        <p class="muted" style="margin-bottom:8px">Son çıkanlar</p>
+        <div id="son-cekilenler" class="title-list" style="justify-content:center"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Kasanın içindekiler</h2>
+      <p id="koleksiyon-ozet" class="muted">Yükleniyor...</p>
+      <div class="progress"><div id="ilerleme" class="progress-dolu"></div></div>
+      <p class="muted" style="margin:12px 0 16px">Kartın altındaki yüzde, bir kasadan o eşyanın çıkma şansıdır. Soluk olanlar henüz sende yok.</p>
+      <div id="icerik-listesi" class="card-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

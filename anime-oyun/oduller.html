@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Gacha - Ödüller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sayfa="oduller">
+  <div id="kabuk"></div>
+
+  <main class="container stack">
+    <div class="grid-2">
+      <section class="panel">
+        <h2 class="panel-title">Günlük giriş ödülü</h2>
+        <p id="gunluk-ozet" class="muted" style="margin-bottom:16px">Yükleniyor...</p>
+        <button id="gunluk-al" class="btn btn-success" type="button" disabled>Ödülü al</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Şans çarkı</h2>
+        <p class="muted" style="margin-bottom:12px">Günde bir kez çevir, altın kazan.</p>
+        <div id="cark-tablo" class="wheel"></div>
+        <p id="cark-sonuc" class="center" style="margin:12px 0"></p>
+        <button id="cark-cevir" class="btn btn-gold btn-block" type="button" disabled>Çarkı çevir</button>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel-title">Kopya kartları sat</h2>
+      <p class="muted" style="margin-bottom:16px">Aynı eşyadan birden fazlan varsa fazlasını altına çevir. Her eşyadan 1 tane hep sende kalır.</p>
+      <div id="kopya-listesi" class="stack"></div>
+      <div style="margin-top:16px">
+        <button id="hepsini-sat" class="btn btn-gold" type="button" disabled>Satılacak kopya yok</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

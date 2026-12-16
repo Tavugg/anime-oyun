@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Gacha - Sıralama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sayfa="siralama">
+  <div id="kabuk"></div>
+
+  <main class="container stack">
+    <section class="panel">
+      <h2 class="panel-title">Liderlik tablosu</h2>
+      <div class="tabs">
+        <button type="button" class="tab active" data-sira="xp">XP sıralaması</button>
+        <button type="button" class="tab" data-sira="seri">Seri sıralaması</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="leaderboard">
+          <thead>
+            <tr><th>#</th><th>Oyuncu</th><th>XP</th><th>Unvan</th><th>Seri</th></tr>
+          </thead>
+          <tbody id="liderlik-govde">
+            <tr><td colspan="5" class="muted">Yükleniyor...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -28,6 +28,30 @@ exports.handler = sarmala(async (g) => {
   if (!oturum) return yanit(401, { hata: 'Oturum geçersiz. Tekrar giriş yap.' });
   const { kullanici, basliklar } = oturum;
 
+  // ----- KASA İÇERİĞİ: havuzdaki eşyalar, çıkma yüzdeleri, kullanıcının sahip olduğu adetler -----
+  if (g.action === 'icerik') {
+    const [havuzOku, envOku] = await Promise.all([oku('Kasa_Havuzu'), oku('Envanter')]);
+    const uygun = havuzOku.satirlar.filter((e) => e.esya_id !== '' && sayi(e.oran) > 0);
+    const toplam = uygun.reduce((t, e) => t + sayi(e.oran), 0) || 1;
+    const benimki = envOku.satirlar.filter((s) => String(s.kullanici_id) === String(kullanici.kullanici_id));
+    const icerik = uygun.map((e) => {
+      const sahip = benimki.find((s) => String(s.esya_id) === String(e.esya_id));
+      return {
+        esya_id: e.esya_id, esya_adi: e.esya_adi, tur: e.tur, nadirlik: e.nadirlik,
+        gorsel_url: e.gorsel_url || '',
+        yuzde: Math.round((sayi(e.oran) / toplam) * 1000) / 10,
+        sahip: sahip ? sayi(sahip.adet) : 0,
+      };
+    });
+    return yanit(200, {
+      fiyat: AYARLAR.KASA_FIYATI,
+      icerik,
+      toplam_cesit: icerik.length,
+      sahip_cesit: icerik.filter((e) => e.sahip > 0).length,
+      kullanici: kullaniciOzeti(kullanici),
+    });
+  }
+
   if (sayi(kullanici.altin) < AYARLAR.KASA_FIYATI) {
     return yanit(400, { hata: `Yetersiz altın. Kasa ${AYARLAR.KASA_FIYATI} altın.` });
   }

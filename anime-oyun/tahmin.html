@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Gacha - Tahmin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sayfa="tahmin">
+  <div id="kabuk"></div>
+
+  <main class="container stack">
+    <section class="panel" id="soru-kutusu" style="max-width:640px;margin:0 auto;width:100%">
+      <h2 class="panel-title">Günün sorusu</h2>
+      <p id="soru-yok" class="muted">Yükleniyor...</p>
+
+      <div id="soru-alani" class="stack hidden">
+        <div class="row" style="justify-content:space-between">
+          <span class="game-category" id="kategori"></span>
+          <span class="muted" id="kalan-hak"></span>
+        </div>
+
+        <img id="soru-gorsel" class="guess-image hidden" alt="Gizemli anime görseli">
+
+        <ul class="hint-list" id="ipucu-listesi"></ul>
+
+        <div class="wrong-list" id="yanlislar"></div>
+
+        <form id="tahmin-formu" class="guess-form" autocomplete="off">
+          <input class="input" id="tahmin" type="text" placeholder="Anime adı..." maxlength="80" required>
+          <button id="tahmin-gonder" class="btn btn-success" type="submit">Tahmin</button>
+        </form>
+
+        <div id="sonuc" class="result-box hidden"></div>
+        <div id="paylas-alani" class="center"></div>
+
+        <p class="muted center">Yeni soruya kalan: <strong class="sayac-yazi" id="sayac">--:--:--</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

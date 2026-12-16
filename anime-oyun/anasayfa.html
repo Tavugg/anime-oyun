@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Gacha - Ana sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sayfa="anasayfa">
+  <div id="kabuk"></div>
+
+  <main class="container stack">
+    <section class="panel">
+      <h1 id="karsilama" class="panel-title">Merhaba!</h1>
+      <div class="row" style="justify-content:space-between">
+        <p id="seri-yazi" class="muted">Yükleniyor...</p>
+        <p class="muted">Yeni soruya kalan: <strong class="sayac-yazi" id="sayac">--:--:--</strong></p>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2 class="panel-title">Bugünün görevleri</h2>
+        <div id="gorevler" class="stack"><p class="muted">Yükleniyor...</p></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">İlk 5</h2>
+        <div id="mini-siralama" class="stack"><p class="muted">Yükleniyor...</p></div>
+        <p style="margin-top:12px"><a href="siralama.html">Tüm sıralamayı gör</a></p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
